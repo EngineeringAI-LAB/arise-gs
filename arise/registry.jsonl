@@ -1,0 +1,14 @@
+{"skill": "revise_plan", "version": "0.2.1", "card_sha": "a9c922ae1af8ef13", "executor_sha": "47ee92ed3774b460", "core_sha": "8869a8f9ac83cf61", "released": "2026-11-10T14:45:29+1100"}
+{"skill": "closeup_outline", "version": "0.2.1", "card_sha": "8fa3dda495b68a05", "executor_sha": "47ee92ed3774b460", "core_sha": "8869a8f9ac83cf61", "released": "2026-11-10T14:45:29+1100"}
+{"skill": "stem_joint", "version": "0.1.0", "card_sha": "161e62048602d841", "executor_sha": "730ddb8b2e867522", "core_sha": "b61e24db2c197bf0", "released": "2026-11-11T03:29:00+1100"}
+{"skill": "evidence3d", "version": "0.4.0", "card_sha": "ab5dd485fc379045", "executor_sha": "80cb80f168271f87", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T05:31:06+1100"}
+{"skill": "split_pieces", "version": "0.1.0", "card_sha": "954c645c7d6c6070", "executor_sha": "80cb80f168271f87", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T05:31:06+1100"}
+{"skill": "flip_joint", "version": "0.1.0", "card_sha": "aa332ffe7ff5d174", "executor_sha": "edf95d763a1503b5", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T18:10:13+1100"}
+{"skill": "snap_axis", "version": "0.1.0", "card_sha": "9b34d8bbe6227238", "executor_sha": "edf95d763a1503b5", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T18:10:13+1100"}
+{"skill": "swap_axis", "version": "0.1.0", "card_sha": "5a6e2f7205d55db1", "executor_sha": "edf95d763a1503b5", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T18:10:13+1100"}
+{"skill": "part_axis_spin", "version": "0.1.0", "card_sha": "dd5d38047fd543ad", "executor_sha": "edf95d763a1503b5", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T18:10:13+1100"}
+{"skill": "retype_joint", "version": "0.1.0", "card_sha": "ea38521358b26ed2", "executor_sha": "edf95d763a1503b5", "core_sha": "58630a1ad7d63651", "released": "2026-11-11T18:10:13+1100"}
+{"skill": "lift_off", "version": "0.1.0", "card_sha": "437557ca69926536", "executor_sha": "71399a1b66fec46c", "core_sha": "58630a1ad7d63651", "released": "2026-11-12T00:07:49+1100"}
+{"skill": "split_chain", "version": "0.1.2", "card_sha": "b8486fddf12085c2", "executor_sha": "ff81f756d13d99ec", "core_sha": "3927fbec665b1ba3", "released": "2026-11-12T22:25:19+1100"}
+{"skill": "whole_plan", "version": "0.1.5", "card_sha": "4da1a11f039ea36c", "executor_sha": "5cffc337bbd572e0", "core_sha": "8d8ad7a47523c724", "released": "2026-11-13T03:28:58+1100"}
+{"skill": "review_closeup", "version": "0.2.2", "card_sha": "5b48f02ba176df56", "executor_sha": "5cffc337bbd572e0", "core_sha": "8d8ad7a47523c724", "released": "2026-11-13T03:28:58+1100"}

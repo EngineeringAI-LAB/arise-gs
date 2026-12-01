@@ -1,0 +1,42 @@
+{
+ "id": "snap_axis",
+ "version": "0.1.0",
+ "kind": "script_skill",
+ "description": "Snap one part's joint axis to the nearest object axis (x / y / z), keeping type, sense and pivot. For a hinge or slide whose axis is slightly tilted. No model call.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "joint_choice"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "part": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "string",
+    "enum": [
+     "snap"
+    ]
+   }
+  },
+  "required": [
+   "part",
+   "variant"
+  ]
+ },
+ "variants": [
+  "snap"
+ ],
+ "self_check": [
+  "the new joint is computed from the part's own Gaussians; labels and other parts are unchanged",
+  "the receipt names the part, the old and the new joint"
+ ],
+ "executor": "joint_skill"
+}

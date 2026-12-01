@@ -1,0 +1,39 @@
+{
+ "id": "evidence3d",
+ "version": "0.4.0",
+ "kind": "script_skill",
+ "description": "3D evidence of every movable part after each skill execution, from the Gaussian centres (no field, about 0.04 s per object): CONTACT (share of the part touching the rest, shape and side of the contact, whether a hinge runs on it), SEPARABILITY (world directions in which the part can be shifted free of the body; whether the part is one connected piece) and MOTION (collisions of the part moved by its joint in both senses; whether the part stays attached to the body while it moves, i.e. does not break off; for spinning parts whether the part stays in place when spun). Plus the SEAM of the part boundary (gap and colour change to the neighbouring Gaussians). Written into every receipt as readings, flags and three verdicts per part (part / joint / motion: no objection, pass or FAIL). 0.2.0: a FAIL with a calibrated rule enters the repair queue (today: stem_joint for a spinning part carried by a column) and, if it stays, the R&D ticket; the evidence itself never edits a part or a joint. 0.4.0: new calibrated part FAIL 'twin_press' (a press part made of two near-equal connected pieces side by side across its press axis = two buttons in one part), fixed by the script skill split_pieces.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {}
+ },
+ "exec": {
+  "vox": 0.012,
+  "shift_vox": 3,
+  "free_max": 0.05,
+  "piece_min": 0.08,
+  "attached_min": 0.01,
+  "hinge_on_max": 0.35,
+  "blocked_min": 0.3,
+  "spin_in_place_max": 1.0,
+  "stem_contact_max": 0.05,
+  "stem_spin_min": 0.825,
+  "stem_end_min": 0.5,
+  "lift_frac": 0.04,
+  "part_min_pts": 10,
+  "anchor_break_min": 1.0,
+  "twin_press": true
+ },
+ "self_check": [
+  "every exported part has the three judgements in the receipt"
+ ],
+ "executor": "evidence3d"
+}

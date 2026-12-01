@@ -1,0 +1,44 @@
+{
+ "id": "part_axis_spin",
+ "version": "0.1.0",
+ "kind": "script_skill",
+ "description": "Make one part spin about its own thinnest (param 'which' = thin) or longest (= long) direction through its centre, computed from the part's Gaussians. For knobs, wheels, dials whose spin axis is wrong. No model call.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "joint_choice"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "part": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "string",
+    "enum": [
+     "thin",
+     "long"
+    ]
+   }
+  },
+  "required": [
+   "part",
+   "variant"
+  ]
+ },
+ "variants": [
+  "thin",
+  "long"
+ ],
+ "self_check": [
+  "the new joint is computed from the part's own Gaussians; labels and other parts are unchanged",
+  "the receipt names the part, the old and the new joint"
+ ],
+ "executor": "joint_skill"
+}

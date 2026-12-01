@@ -1,0 +1,41 @@
+{
+ "id": "split_pieces",
+ "version": "0.1.0",
+ "kind": "script_skill",
+ "description": "Repair for the evidence verdict 'part FAIL: twin_press' (a press part = button / key that is two connected pieces of nearly equal size lying side by side across the press direction, separated by a gap): the part is cut into its two pieces, each a press part with the same press joint through its own centre; the larger piece keeps the old name and label, the other is added as <name>_b. Computed from the part's own Gaussians (piece_split.py). No model call.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "evidence_part_fail"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "part": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "part"
+  ]
+ },
+ "exec": {
+  "min_pts": 40,
+  "piece_min": 0.35,
+  "balance_min": 0.6,
+  "along_max": 0.35,
+  "gap_min_vox": 1.4,
+  "size_ratio_min": 0.5,
+  "max_share": 0.03
+ },
+ "self_check": [
+  "only press parts with two near-equal pieces side by side across the press axis are cut",
+  "a part the skill cannot handle stays unchanged and the receipt says why"
+ ],
+ "executor": "split_pieces"
+}

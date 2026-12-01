@@ -1,0 +1,185 @@
+{
+ "n_gaussians": 65536,
+ "frame": {
+  "up": "+z",
+  "unit": "asset"
+ },
+ "parts": [
+  {
+   "label": 1,
+   "name": "door_left",
+   "parent": "base",
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     -0.0,
+     -0.9999999999989999,
+     -0.0
+    ],
+    "origin": [
+     -1.0437443375587463,
+     0.4028151890707676,
+     0.1869518291950226
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   }
+  },
+  {
+   "label": 2,
+   "name": "door_right",
+   "parent": "base",
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.9999999999989999,
+     0.0
+    ],
+    "origin": [
+     1.0402503848075866,
+     0.3909898934916174,
+     0.2040480300784111
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   }
+  },
+  {
+   "label": 3,
+   "name": "drawer_l1",
+   "parent": "base",
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     -0.2626969383883418,
+     0.594741212386711,
+     0.22054137579877586
+    ],
+    "limits_predicted": [
+     0.0,
+     0.35
+    ]
+   }
+  },
+  {
+   "label": 4,
+   "name": "drawer_l2",
+   "parent": "base",
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     -0.25744375651565327,
+     0.4057927596218446,
+     0.22257104166783392
+    ],
+    "limits_predicted": [
+     0.0,
+     0.35
+    ]
+   }
+  },
+  {
+   "label": 5,
+   "name": "drawer_l3",
+   "parent": "base",
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     -0.23792549525771794,
+     0.22147020564811065,
+     0.22519901854665367
+    ],
+    "limits_predicted": [
+     0.0,
+     0.35
+    ]
+   }
+  },
+  {
+   "label": 6,
+   "name": "drawer_r1",
+   "parent": "base",
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.2538977826186857,
+     0.5861981536773656,
+     0.22618653801337674
+    ],
+    "limits_predicted": [
+     0.0,
+     0.35
+    ]
+   }
+  },
+  {
+   "label": 7,
+   "name": "drawer_r2",
+   "parent": "base",
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.24535680602783938,
+     0.40694487930341744,
+     0.22123527135622054
+    ],
+    "limits_predicted": [
+     0.0,
+     0.35
+    ]
+   }
+  },
+  {
+   "label": 8,
+   "name": "drawer_r3",
+   "parent": "base",
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.22786622373935053,
+     0.21919093560427427,
+     0.22855949021108887
+    ],
+    "limits_predicted": [
+     0.0,
+     0.35
+    ]
+   }
+  }
+ ]
+}

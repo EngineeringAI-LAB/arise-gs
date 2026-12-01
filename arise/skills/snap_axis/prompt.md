@@ -1,0 +1,1 @@
+Script skill: no planner prompt. The Curator picks it as a card (skill + target part + variant) from the joint-skill menu at the end of the repair queue; the program computes the new joint from the part's Gaussians (joint_alts.py).

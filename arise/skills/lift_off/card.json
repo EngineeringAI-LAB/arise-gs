@@ -1,0 +1,34 @@
+{
+ "id": "lift_off",
+ "version": "0.1.0",
+ "kind": "script_skill",
+ "description": "Repair from the planner's own statement: a part written as an edge hinge that the planner says lifts off (a loose / removable / lift-off lid, e.g. 'On a real can the lid lifts straight off. I modelled it as a hinge') gets a slide straight up (prismatic +z through the part's centre) - but only when the 3D check of its Gaussians agrees: the part is on top of the object, can be shifted straight up free of the body (evidence3d separability) and rests on the body (contact below its centre). Hedged ('could also lift off') or negated statements do not count. Runs after the joint-skill cards. No model call.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "planner_statement_joint"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "part": {
+    "type": "string"
+   }
+  }
+ },
+ "exec": {
+  "top_tol": 0.08,
+  "upper_min": 0.5,
+  "min_pts": 30
+ },
+ "self_check": [
+  "acts only on revolute parts the planner said lift off",
+  "a part the 3D check refuses stays unchanged and the receipt says why"
+ ],
+ "executor": "lift_off"
+}

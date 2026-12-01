@@ -1,0 +1,54 @@
+{
+ "id": "revise_plan",
+ "version": "0.2.1",
+ "kind": "planner_skill",
+ "description": "Review the executed structure (parts in colour, rendered colours, motion check, coordinate grid) and either accept it or return a COMPLETE revised plan that the program re-executes: fixes wrong hinge sides / slide directions / pivots, wrong masks, missing or extra parts, wrong counts. Use right after whole_plan; a second use only when the first revision still shows problems.",
+ "applicable": "has_structure",
+ "max_uses": 2,
+ "views": [
+  "labels",
+  "labels_render",
+  "motion",
+  "ortho"
+ ],
+ "llm": {
+  "effort": "medium",
+  "max_side": 1000
+ },
+ "cost_estimate": {
+  "input_tokens": 7500,
+  "output_tokens": 700
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "decision": {
+    "type": "string",
+    "enum": [
+     "accept",
+     "revise"
+    ]
+   },
+   "reason": {
+    "type": "string"
+   },
+   "plan": {
+    "type": [
+     "object",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "decision",
+   "reason"
+  ]
+ },
+ "self_check": [
+  "accept leaves the structure unchanged",
+  "a revised plan executes without error (else the previous plan is restored)",
+  "receipt lists the changed part rows"
+ ],
+ "executor": "revise_plan",
+ "compact": true
+}

@@ -1,0 +1,97 @@
+{
+ "n_gaussians": 65536,
+ "frame": {
+  "up": "+z",
+  "unit": "asset"
+ },
+ "parts": [
+  {
+   "label": 1,
+   "name": "door_1",
+   "parent": "base",
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "origin": [
+     -0.8647475349903107,
+     -0.19736528605222703,
+     0.1020239694766859
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   }
+  },
+  {
+   "label": 2,
+   "name": "door_2",
+   "parent": "base",
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "origin": [
+     -0.4313511174917221,
+     -0.19870486468076706,
+     0.08771223541456989
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   }
+  },
+  {
+   "label": 3,
+   "name": "door_3",
+   "parent": "base",
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.43268225371837615,
+     -0.19932260751724243,
+     0.09077433077031309
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   }
+  },
+  {
+   "label": 4,
+   "name": "door_4",
+   "parent": "base",
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.8633214807510375,
+     -0.19940469086170196,
+     0.09019886861266893
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   }
+  }
+ ]
+}

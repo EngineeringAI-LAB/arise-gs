@@ -1,0 +1,75 @@
+{
+ "id": "closeup_outline",
+ "version": "0.2.1",
+ "kind": "planner_skill",
+ "description": "Four 768 px close-ups (front, top, front-left and front-right obliques) with found parts tinted; Opus outlines movable parts still in the base (buttons, knobs, switches, small doors, drawers, wheels) as pixel polygons; the program lifts each outline to the Gaussians it sees and fits the joint. Finds parts the plan missed; worth one call on most objects with structure.",
+ "applicable": "has_structure",
+ "max_uses": 1,
+ "views": [
+  "closeup_front",
+  "closeup_top",
+  "closeup_front_left",
+  "closeup_front_right"
+ ],
+ "llm": {
+  "effort": "medium",
+  "max_side": 768
+ },
+ "cost_estimate": {
+  "input_tokens": 5000,
+  "output_tokens": 450
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "new_parts": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "view": {
+       "type": "integer"
+      },
+      "polygon": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "parent": {
+       "type": "string"
+      },
+      "joint": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "name",
+      "view",
+      "polygon",
+      "parent",
+      "joint"
+     ]
+    }
+   }
+  },
+  "required": [
+   "new_parts"
+  ]
+ },
+ "self_check": [
+  "each outline lifts to at least 15 visible Gaussians",
+  "new parts take Gaussians only from the base or their parent"
+ ],
+ "executor": "closeup_outline",
+ "closeup": {
+  "size": 768,
+  "n_views": 4
+ }
+}

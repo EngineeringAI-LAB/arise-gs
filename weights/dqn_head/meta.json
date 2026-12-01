@@ -1,0 +1,12 @@
+{
+ "model": "Q(s, d_a) = MLP(LayerNorm -> 512 -> 256 -> 1) over [E(state) 1024 | E(skill card) 1024 | 3D evidence 138 + flag]",
+ "encoder": "weights/encoder (Qwen3.5-0.8B + LoRA, mean of the last hidden layer)",
+ "loss": "TD + ranking on same-state comparisons",
+ "gamma": 0.99,
+ "alpha_conservative": 0.1,
+ "lambda_rank": 1.0,
+ "updates": 4000,
+ "training_objects": 726,
+ "transitions": 189321,
+ "rank_pairs": 18289
+}

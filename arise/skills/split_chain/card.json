@@ -1,0 +1,56 @@
+{
+ "id": "split_chain",
+ "version": "0.1.2",
+ "kind": "script_skill",
+ "description": "Split a found part that is physically two links in series into parent + child, each with its own joint. Template caster: the part (one caster with the wheel's axle joint) becomes the swivel fork (continuous about the vertical stem, mounted on the old parent) and the wheel (continuous about the axle, mounted on the fork). Target = a plan row the planner marked \"chain\": \"caster\"; the cut and both joints are computed from the part's own Gaussians. The wheel axle is computed from the part (0.1.1), not taken from the planner. No model call. 0.1.2: wheel Gaussians above the axle that break the wheel's mirror symmetry about its horizontal axle plane (the fork's hood over the wheel) go to the swivel fork; joints unchanged.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "chain_part"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "row": {
+    "type": "string"
+   },
+   "template": {
+    "type": "string",
+    "enum": [
+     "caster"
+    ]
+   }
+  },
+  "required": [
+   "row"
+  ]
+ },
+ "exec": {
+  "horiz_max_z": 0.57,
+  "low_frac": 0.6,
+  "radius_tol": 1.08,
+  "shell_r": 0.8,
+  "min_conn": 12,
+  "min_conn_frac": 0.06,
+  "min_wheel_frac": 0.35,
+  "axle_fallback": "none",
+  "axle": "corner",
+  "hood_mirror": true,
+  "hood_eps": 0.12,
+  "hood_band": 0.1,
+  "hood_max_frac": 0.6,
+  "hood_min": 3,
+  "hood_min_wheel": 80
+ },
+ "self_check": [
+  "each split piece keeps a wheel of at least 35 % and a fork of at least 6 % of its Gaussians",
+  "a piece that cannot be cut stays unchanged and is reported",
+  "the hood move only takes upper wheel Gaussians without a mirror partner in the lower half, at most 60 % of the wheel"
+ ],
+ "executor": "split_chain"
+}

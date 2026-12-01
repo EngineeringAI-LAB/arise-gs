@@ -1,0 +1,6 @@
+name,object_id,source,category,correct_joints,part_miou,articulated_giou
+bookcase,acd_fpModel.9418cb5d4e1b7ff0ebd469e28dfdbaa99bc61f4d,ACD,bookcase,8/8,0.844,0.746
+tv_stand,artiverse_fpModel.b52a045d6d0dc10cdc872ffc4a932a3d16f4e6e2,Artiverse,tv_stand,4/4,0.968,0.823
+lidded_bin,artiverse_objaverse.928c257acd794839bc912a8df956bc7a,Artiverse,lidded_bin,3/3,0.846,0.678
+coffee_table,artvip_tea_table009,ArtVIP,coffee_table,6/6,0.864,0.719
+skateboard,artiverse_partnext.901b0f9372e043889671d4c6f6a967ac,Artiverse,skateboard,4/4,0.989,0.915

@@ -1,0 +1,46 @@
+{
+ "id": "retype_joint",
+ "version": "0.1.0",
+ "kind": "script_skill",
+ "description": "Change one part's joint type about the same axis: free spin (param 'type' = as_spin), limited hinge (as_hinge) or slide (as_slide). For a part whose motion type is wrong. No model call.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "joint_choice"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "part": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "string",
+    "enum": [
+     "as_spin",
+     "as_hinge",
+     "as_slide"
+    ]
+   }
+  },
+  "required": [
+   "part",
+   "variant"
+  ]
+ },
+ "variants": [
+  "as_spin",
+  "as_hinge",
+  "as_slide"
+ ],
+ "self_check": [
+  "the new joint is computed from the part's own Gaussians; labels and other parts are unchanged",
+  "the receipt names the part, the old and the new joint"
+ ],
+ "executor": "joint_skill"
+}

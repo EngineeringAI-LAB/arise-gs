@@ -1,0 +1,31 @@
+{
+ "id": "stem_joint",
+ "version": "0.1.0",
+ "kind": "script_skill",
+ "description": "Repair for the evidence verdict 'joint FAIL: stem_spin' (a spinning part carried by a thin column and not symmetric about its axis): the joint becomes cylindrical = spin about the column + slide along it toward the support, both through the centre of the contact. Computed from the part's contact evidence. No model call.",
+ "applicable": "has_movable",
+ "max_uses": 99,
+ "handles": [
+  "evidence_joint_fail"
+ ],
+ "views": [],
+ "cost_estimate": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "part": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "part"
+  ]
+ },
+ "self_check": [
+  "a part the skill cannot handle stays unchanged and the receipt says why"
+ ],
+ "executor": "stem_joint"
+}

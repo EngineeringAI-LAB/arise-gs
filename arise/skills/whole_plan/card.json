@@ -1,0 +1,113 @@
+{
+ "id": "whole_plan",
+ "version": "0.1.5",
+ "kind": "planner_skill",
+ "description": "Segment the WHOLE object in one go: Opus lists the movable parts it can see (checklist with counts) and defines every part as a mask expression plus a joint template; the program cuts all parts, fits every joint from part geometry and checks the motion sense by collision. Use first, when no structure exists. 0.1.3: plan format v2, the planner marks swivel casters with \"chain\": \"caster\" (split later by split_chain).",
+ "applicable": "no_structure",
+ "max_uses": 1,
+ "views": [
+  "render",
+  "ortho",
+  "profiles",
+  "candidates"
+ ],
+ "llm": {
+  "effort": "medium",
+  "max_side": 1300
+ },
+ "cost_estimate": {
+  "input_tokens": 9000,
+  "output_tokens": 1600
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "object": {
+    "type": "string"
+   },
+   "front": {
+    "type": "string"
+   },
+   "checklist": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "item": {
+       "type": "string"
+      },
+      "count": {
+       "type": "integer"
+      },
+      "joint": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "item",
+      "count",
+      "joint"
+     ]
+    }
+   },
+   "parts": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "item": {
+       "type": "string"
+      },
+      "parent": {
+       "type": "string"
+      },
+      "mask": {
+       "type": "object"
+      },
+      "split": {
+       "type": [
+        "object",
+        "null"
+       ]
+      },
+      "joint": {
+       "type": "object"
+      },
+      "chain": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "name",
+      "item",
+      "parent",
+      "mask",
+      "joint"
+     ]
+    }
+   },
+   "notes": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "object",
+   "checklist",
+   "parts"
+  ]
+ },
+ "self_check": [
+  "plan executes without error",
+  "every checklist item has at least one part",
+  "no part ends with fewer than 10 visible Gaussians",
+  "uncovered candidate regions are listed"
+ ],
+ "executor": "whole_plan",
+ "plan_spec": "v2"
+}

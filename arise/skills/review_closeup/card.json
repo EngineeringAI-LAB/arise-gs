@@ -1,0 +1,103 @@
+{
+ "id": "review_closeup",
+ "version": "0.2.2",
+ "kind": "planner_skill",
+ "description": "Session turn after whole_plan: review the executed structure and accept it or return a COMPLETE revised plan, AND outline movable parts still missing on four 768 px close-ups. Refers to the plan, candidate list and plan format of the earlier turn instead of repeating them. Counts as one use of revise_plan and of closeup_outline.",
+ "applicable": "has_structure",
+ "max_uses": 1,
+ "max_uses_review": 2,
+ "counts_as": [
+  "revise_plan",
+  "closeup_outline"
+ ],
+ "views": [
+  "labels",
+  "labels_render",
+  "motion",
+  "closeup_front",
+  "closeup_top",
+  "closeup_front_left",
+  "closeup_front_right"
+ ],
+ "closeup": {
+  "size": 768,
+  "n_views": 4
+ },
+ "compact": true,
+ "llm": {
+  "effort": "medium",
+  "max_side": 1000
+ },
+ "cost_estimate": {
+  "input_tokens": 8000,
+  "output_tokens": 900
+ },
+ "param_schema": {
+  "type": "object",
+  "properties": {
+   "decision": {
+    "type": "string",
+    "enum": [
+     "accept",
+     "revise"
+    ]
+   },
+   "reason": {
+    "type": "string"
+   },
+   "plan": {
+    "type": [
+     "object",
+     "null"
+    ]
+   },
+   "new_parts": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "view": {
+       "type": "integer"
+      },
+      "polygon": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "parent": {
+       "type": "string"
+      },
+      "joint": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "name",
+      "view",
+      "polygon",
+      "parent",
+      "joint"
+     ]
+    }
+   }
+  },
+  "required": [
+   "decision",
+   "new_parts",
+   "reason"
+  ]
+ },
+ "self_check": [
+  "a revised plan executes",
+  "each outline lifts to at least 15 visible Gaussians"
+ ],
+ "executor": "review_closeup",
+ "session": true
+}

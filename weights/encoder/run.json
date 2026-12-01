@@ -1,0 +1,21 @@
+{
+ "base": "Qwen/Qwen3.5-0.8B",
+ "prompt_format": "arise.curator.prompt.v2",
+ "rank": 16,
+ "lr": 0.0001,
+ "epochs": 4,
+ "grad_accum": 4,
+ "seed": 0,
+ "targets": [
+  "down_proj",
+  "gate_proj",
+  "in_proj_qkv",
+  "in_proj_z",
+  "k_proj",
+  "o_proj",
+  "out_proj",
+  "q_proj",
+  "up_proj",
+  "v_proj"
+ ]
+}
