@@ -1,0 +1,88 @@
+{
+ "name": "glasses",
+ "count": 64562,
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "front": [
+  -0.0025,
+  -1.0,
+  0.0
+ ],
+ "gain": 1.486,
+ "center": [
+  -0.00024,
+  -0.00194,
+  0.00014
+ ],
+ "extent": 0.13893889005895999,
+ "height": 0.05170788802206516,
+ "parts": [
+  {
+   "label": 0,
+   "name": "base",
+   "parent": null,
+   "range": [
+    0,
+    42686
+   ],
+   "joint": null
+  },
+  {
+   "label": 1,
+   "name": "temple_right",
+   "parent": "base",
+   "range": [
+    42686,
+    53491
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.06783573180437089,
+     -0.05715164467692375,
+     0.011283075922120363
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   },
+   "gain": 4.06
+  },
+  {
+   "label": 2,
+   "name": "temple_left",
+   "parent": "base",
+   "range": [
+    53491,
+    64562
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "origin": [
+     -0.068,
+     -0.058,
+     0.011
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   },
+   "gain": 4.19
+  }
+ ]
+}

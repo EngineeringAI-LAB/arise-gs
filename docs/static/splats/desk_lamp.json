@@ -1,0 +1,138 @@
+{
+ "name": "desk_lamp",
+ "count": 65177,
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "front": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "gain": 1.6,
+ "center": [
+  0.0001,
+  0.00705,
+  0.01909
+ ],
+ "extent": 0.48658437814133343,
+ "height": 0.48658437814133343,
+ "parts": [
+  {
+   "label": 0,
+   "name": "base",
+   "parent": null,
+   "range": [
+    0,
+    30528
+   ],
+   "joint": null
+  },
+  {
+   "label": 1,
+   "name": "swivel",
+   "parent": "base",
+   "range": [
+    30528,
+    33328
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.0,
+     0.037,
+     -0.17
+    ]
+   },
+   "gain": 3.42
+  },
+  {
+   "label": 2,
+   "name": "lower_arm",
+   "parent": "swivel",
+   "range": [
+    33328,
+    39691
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "origin": [
+     0.0,
+     0.037,
+     -0.124
+    ],
+    "limits_predicted": [
+     0.0,
+     0.6
+    ]
+   },
+   "gain": 7.35
+  },
+  {
+   "label": 3,
+   "name": "upper_arm",
+   "parent": "lower_arm",
+   "range": [
+    39691,
+    48124
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.0,
+     -0.11,
+     0.053
+    ],
+    "limits_predicted": [
+     0.0,
+     0.6
+    ]
+   },
+   "gain": 4.27
+  },
+  {
+   "label": 4,
+   "name": "lamp_head",
+   "parent": "upper_arm",
+   "range": [
+    48124,
+    65177
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.0,
+     0.02,
+     0.217
+    ],
+    "limits_predicted": [
+     0.0,
+     0.8
+    ]
+   },
+   "gain": 1.83
+  }
+ ]
+}

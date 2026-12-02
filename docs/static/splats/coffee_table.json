@@ -1,0 +1,196 @@
+{
+ "name": "coffee_table",
+ "count": 65140,
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "front": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "gain": 1.6,
+ "center": [
+  -0.001019999966956675,
+  0.0006000000284984708,
+  0.13307000696659088
+ ],
+ "extent": 1.0836447477340698,
+ "height": 0.26112958788871765,
+ "parts": [
+  {
+   "label": 0,
+   "name": "base",
+   "parent": null,
+   "range": [
+    0,
+    40415
+   ],
+   "joint": null
+  },
+  {
+   "label": 1,
+   "name": "drawer_front_left",
+   "parent": "base",
+   "range": [
+    40415,
+    44577
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "origin": [
+     -0.35681467833521874,
+     -0.26727342901263135,
+     0.1870513836627157
+    ],
+    "limits_predicted": [
+     0.0,
+     0.25
+    ]
+   },
+   "gain": 1.12
+  },
+  {
+   "label": 2,
+   "name": "drawer_front_mid",
+   "parent": "base",
+   "range": [
+    44577,
+    48521
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "origin": [
+     -0.0017756301122711946,
+     -0.25442346527010373,
+     0.1865907338046
+    ],
+    "limits_predicted": [
+     0.0,
+     0.25
+    ]
+   },
+   "gain": 1.1
+  },
+  {
+   "label": 3,
+   "name": "drawer_front_right",
+   "parent": "base",
+   "range": [
+    48521,
+    52819
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "origin": [
+     0.34822795349359514,
+     -0.26283803942974876,
+     0.1880286068109905
+    ],
+    "limits_predicted": [
+     0.0,
+     0.25
+    ]
+   },
+   "gain": 1.17
+  },
+  {
+   "label": 4,
+   "name": "drawer_back_left",
+   "parent": "base",
+   "range": [
+    52819,
+    56803
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "origin": [
+     -0.3554048789717185,
+     0.26478528335167784,
+     0.19148713774907147
+    ],
+    "limits_predicted": [
+     0.0,
+     0.25
+    ]
+   },
+   "gain": 1.17
+  },
+  {
+   "label": 5,
+   "name": "drawer_back_mid",
+   "parent": "base",
+   "range": [
+    56803,
+    60903
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "origin": [
+     -0.006624524045221124,
+     0.26885741890888193,
+     0.189796941103162
+    ],
+    "limits_predicted": [
+     0.0,
+     0.25
+    ]
+   },
+   "gain": 1.12
+  },
+  {
+   "label": 6,
+   "name": "drawer_back_right",
+   "parent": "base",
+   "range": [
+    60903,
+    65140
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "origin": [
+     0.3528027325646895,
+     0.26787265354755374,
+     0.18994963424423772
+    ],
+    "limits_predicted": [
+     0.0,
+     0.25
+    ]
+   },
+   "gain": 1.21
+  }
+ ]
+}

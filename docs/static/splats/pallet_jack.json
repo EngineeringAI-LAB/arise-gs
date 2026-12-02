@@ -1,0 +1,199 @@
+{
+ "name": "pallet_jack",
+ "count": 65253,
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "front": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "gain": 1.334,
+ "center": [
+  8e-05,
+  0.28054,
+  0.11508
+ ],
+ "extent": 1.9092045975996486,
+ "height": 1.1399481296539307,
+ "parts": [
+  {
+   "label": 0,
+   "name": "base",
+   "parent": null,
+   "range": [
+    0,
+    48447
+   ],
+   "joint": null
+  },
+  {
+   "label": 1,
+   "name": "handle",
+   "parent": "base",
+   "range": [
+    48447,
+    57265
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.0,
+     -0.19,
+     -0.1
+    ],
+    "limits_predicted": [
+     0.0,
+     0.8
+    ]
+   },
+   "gain": 2.53
+  },
+  {
+   "label": 2,
+   "name": "steer_wheel_1",
+   "parent": "base",
+   "range": [
+    57265,
+    58764
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -0.09349003890630231,
+     -0.19341616973099185,
+     -0.38992652167795794
+    ]
+   },
+   "gain": 2.69
+  },
+  {
+   "label": 3,
+   "name": "steer_wheel_2",
+   "parent": "base",
+   "range": [
+    58764,
+    60468
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.08938904649954826,
+     -0.1915687853967592,
+     -0.38993635831990703
+    ]
+   },
+   "gain": 2.63
+  },
+  {
+   "label": 4,
+   "name": "roller_right_1",
+   "parent": "base",
+   "range": [
+    60468,
+    61544
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.2324911055862069,
+     1.0462502388059258,
+     -0.4235345373690184
+    ]
+   },
+   "gain": 2.71
+  },
+  {
+   "label": 5,
+   "name": "roller_right_2",
+   "parent": "base",
+   "range": [
+    61544,
+    62896
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.23155829169400224,
+     1.1643297291192851,
+     -0.4193746703614421
+    ]
+   },
+   "gain": 2.77
+  },
+  {
+   "label": 6,
+   "name": "roller_left_1",
+   "parent": "base",
+   "range": [
+    62896,
+    63959
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -0.24001558010828528,
+     1.0443885711531877,
+     -0.4226262628637402
+    ]
+   },
+   "gain": 2.72
+  },
+  {
+   "label": 7,
+   "name": "roller_left_2",
+   "parent": "base",
+   "range": [
+    63959,
+    65253
+   ],
+   "joint": {
+    "type": "continuous",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -0.24295422275151526,
+     1.1663390500760227,
+     -0.4205436591313492
+    ]
+   },
+   "gain": 2.77
+  }
+ ]
+}

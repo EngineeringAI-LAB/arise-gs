@@ -136,6 +136,81 @@ pre .c { color: #9d97b3; }
 .copy:hover { background: rgba(255,255,255,.22); }
 footer { padding: 36px 0 48px; font-size: 14.5px; color: var(--ink-3); text-align: center; }
 
+/* hero backdrop */
+header.hero { position: relative; overflow: hidden; }
+header.hero::before {
+  content: ""; position: absolute; inset: -40% -10% auto; height: 120%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 22% 38%, rgba(107,79,163,.16), transparent 70%),
+    radial-gradient(30% 40% at 80% 30%, rgba(232,16,46,.09), transparent 70%),
+    radial-gradient(40% 50% at 55% 75%, rgba(62,30,110,.08), transparent 70%);
+  filter: blur(8px); animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate3d(-2%, 0, 0) scale(1); } to { transform: translate3d(2%, 3%, 0) scale(1.06); } }
+
+/* live 3DGS stage */
+.stage {
+  position: relative; height: 600px; border-radius: 22px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 35%, #2a1f45 0%, #140f22 55%, #0b0814 100%);
+  box-shadow: 0 30px 80px -30px rgba(40,20,80,.55), inset 0 0 0 1px rgba(255,255,255,.06);
+  color: #eeeaf7; user-select: none; -webkit-user-select: none;
+}
+.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage::after {                       /* vignette + faint scanline grid */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(120% 80% at 50% 45%, transparent 55%, rgba(5,3,10,.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px);
+}
+.stage .hud { position: absolute; z-index: 2; pointer-events: none; }
+.stage .hud * { pointer-events: auto; }
+.stage .tl { top: 18px; left: 20px; }
+.stage .tr { top: 16px; right: 16px; }
+.stage .bl { left: 20px; bottom: 24px; }
+.live {
+  display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 "JetBrains Mono", monospace; letter-spacing: .08em;
+  text-transform: uppercase; color: #cfc6ea; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  padding: 7px 11px; border-radius: 999px; backdrop-filter: blur(6px);
+}
+.live i { width: 7px; height: 7px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 0 0 rgba(255,59,92,.7); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,59,92,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,92,0); } }
+.seg {
+  display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px);
+}
+.seg button {
+  font: 600 13.5px "Inter", sans-serif; color: #bdb4d8; background: transparent; border: 0; border-radius: 999px;
+  padding: 7px 14px; cursor: pointer; transition: background .25s, color .25s;
+}
+.seg button:hover { color: #fff; }
+.seg button.on { background: linear-gradient(135deg, #7b55d6, #e8104e); color: #fff; box-shadow: 0 6px 18px -6px rgba(232,16,78,.6); }
+.readout { font: 500 13px/1.7 "JetBrains Mono", monospace; color: #b9b0d4; }
+.readout b { color: #fff; font-weight: 600; font-size: 22px; font-family: "Inter", sans-serif; letter-spacing: -.01em; display: block; margin-bottom: 2px; }
+.readout .k { color: #8d84ab; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.chips button {
+  font: 500 14px "Inter", sans-serif; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 15px; cursor: pointer; transition: all .2s;
+}
+.chips button:hover { border-color: var(--ink-3); color: var(--ink); }
+.chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 280px; opacity: 0; transition: opacity .4s; }
+.legend.show { opacity: 1; }
+.legend span { font: 500 11.5px "JetBrains Mono", monospace; padding: 3px 8px; border-radius: 6px; color: #fff; }
+.loading {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none;
+  font: 500 13px "JetBrains Mono", monospace; color: #a79fc4; letter-spacing: .06em; transition: opacity .5s;
+}
+.loading.done { opacity: 0; }
+.loading .bar { width: 160px; height: 2px; background: rgba(255,255,255,.1); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.loading .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7b55d6, #e8104e); transition: width .2s; }
+.stage-cap { font-size: 15px; color: var(--ink-2); margin-top: 14px; line-height: 1.55; }
+.stage-cap b { color: var(--ink); }
+.stage.fallback canvas, .stage.fallback .hud, .stage.fallback .loading { display: none; }
+.stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; background: #fff; }
+.stage.fallback .poster { display: block; }
+
 @media (max-width: 860px) {
   .cards, .stats { grid-template-columns: 1fr; }
   .split, .two { grid-template-columns: 1fr; }
@@ -155,6 +230,16 @@ footer { padding: 36px 0 48px; font-size: 14.5px; color: var(--ink-3); text-alig
   .stat { padding: 12px 10px; }
   .stat .v { font-size: 21px; }
   .stat .k { font-size: 12.5px; line-height: 1.4; }
+  .stage { height: 520px; border-radius: 16px; }
+  .stage .tl { top: 14px; left: 14px; }
+  .stage .tr { top: 52px; left: 14px; right: auto; }
+  .stage .bl { left: 14px; bottom: 18px; }
+  .chips { gap: 6px; margin-top: 12px; }
+  .chips button { font-size: 13px; padding: 6px 12px; }
+  .seg button { padding: 6px 11px; font-size: 12.5px; }
+  .readout { font-size: 11.5px; line-height: 1.55; }
+  .readout b { font-size: 17px; }
+  .legend { display: none; }
 }
 </style>
 </head>
@@ -213,7 +298,36 @@ footer { padding: 36px 0 48px; font-size: 14.5px; color: var(--ink-3); text-alig
   </div>
 </header>
 
-<section style="padding-top: 12px;">
+<section style="padding-top: 12px; padding-bottom: 28px;" id="live">
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <img class="poster" src="static/images/teaser.jpg" alt="Objects recovered by ARISE-GS">
+      <div class="loading" id="loading"><div>LOADING 3DGS<div class="bar"><i id="loadbar"></i></div></div></div>
+      <div class="hud tl"><span class="live"><i></i>Live 3DGS &middot; in your browser</span></div>
+      <div class="hud tr">
+        <div class="seg" id="modes">
+          <button data-mode="static">Static 3DGS</button>
+          <button data-mode="parts">Parts</button>
+          <button data-mode="motion">Motion</button>
+        </div>
+      </div>
+      <div class="hud bl">
+        <div class="readout" id="readout"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="stage-cap"><b>Drag to orbit.</b> These are the input Gaussians of each example, unchanged.
+    ARISE-GS assigns every Gaussian to a part and gives every movable part a joint; <i>Motion</i> drives the recovered joints
+    (on the piano, a key lights up while it is pressed).
+    <span style="color: var(--ink-3); font-size: 13.5px; display: block; margin-top: 6px;">Source models: HSSD (swivel chair, piano,
+    grill, blender, faucet, wardrobe; CC BY-NC 4.0); ArtVIP (medical cart, pallet jack, coffee table; Apache-2.0);
+    Sketchfab via Objaverse and TexVerse ("Toaster" by OnOne Supplies, "Lentes hawk" by 2123200542, "teapot 8" by Spotiroma,
+    "Concept Lamp - Lowpoly" by ana_stakflett, "Longboard" by Nikita Kravchenko; CC BY 4.0).</span></p>
+  </div>
+</section>
+
+<section style="padding-top: 0;">
   <div class="wrap">
     <figure>
       <img src="static/images/teaser.jpg" alt="Objects recovered by ARISE-GS, with their movable parts coloured and opened" width="2000" height="611">
@@ -431,6 +545,16 @@ function copyBib(btn) {
   const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1500); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
 }
+// show the static teaser if the 3D stage cannot start (no WebGL2, CDN blocked, script error)
+setTimeout(() => { if (!window.__stageOK) document.getElementById("stage").classList.add("fallback"); }, 8000);
 </script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.min.js"
+} }
+</script>
+<script type="module" src="static/js/stage.js"></script>
 </body>
 </html>

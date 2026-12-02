@@ -1,0 +1,115 @@
+{
+ "name": "faucet",
+ "count": 65470,
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "front": [
+  -0.0144,
+  -0.9999,
+  0.0
+ ],
+ "gain": 1.599,
+ "center": [
+  0.00046,
+  0.00096,
+  -0.0015
+ ],
+ "extent": 0.25260545313358307,
+ "height": 0.14338622987270355,
+ "parts": [
+  {
+   "label": 0,
+   "name": "base",
+   "parent": null,
+   "range": [
+    0,
+    59732
+   ],
+   "joint": null
+  },
+  {
+   "label": 1,
+   "name": "handle_left",
+   "parent": "base",
+   "range": [
+    59732,
+    62277
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     -0.1,
+     0.053,
+     0.0
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   },
+   "gain": 1.5
+  },
+  {
+   "label": 2,
+   "name": "handle_right",
+   "parent": "base",
+   "range": [
+    62277,
+    64632
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     -0.0,
+     -0.0,
+     -0.9999999999989999
+    ],
+    "origin": [
+     0.1,
+     0.053,
+     0.0
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   },
+   "gain": 1.48
+  },
+  {
+   "label": 3,
+   "name": "drain_lift_rod",
+   "parent": "base",
+   "range": [
+    64632,
+    65470
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     -0.0007453439619802813,
+     0.043544068932533264,
+     0.045443945176649896
+    ],
+    "limits_predicted": [
+     0.0,
+     0.015
+    ]
+   },
+   "gain": 1.47
+  }
+ ]
+}

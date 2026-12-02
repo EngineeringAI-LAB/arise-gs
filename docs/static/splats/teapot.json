@@ -1,0 +1,88 @@
+{
+ "name": "teapot",
+ "count": 65412,
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "front": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "gain": 1.334,
+ "center": [
+  0.00675,
+  0.00772,
+  -0.00195
+ ],
+ "extent": 0.23864228912721142,
+ "height": 0.23864228912721142,
+ "parts": [
+  {
+   "label": 0,
+   "name": "base",
+   "parent": null,
+   "range": [
+    0,
+    46155
+   ],
+   "joint": null
+  },
+  {
+   "label": 1,
+   "name": "lid",
+   "parent": "base",
+   "range": [
+    46155,
+    55363
+   ],
+   "joint": {
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "origin": [
+     0.019729450820458995,
+     -0.0017601568599336344,
+     -0.0024958189798266993
+    ],
+    "limits_predicted": [
+     0.0,
+     0.05
+    ]
+   },
+   "gain": 1.21
+  },
+  {
+   "label": 2,
+   "name": "handle",
+   "parent": "base",
+   "range": [
+    55363,
+    65412
+   ],
+   "joint": {
+    "type": "revolute",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.02,
+     0.0,
+     0.007
+    ],
+    "limits_predicted": [
+     0.0,
+     1.57
+    ]
+   },
+   "gain": 1.33
+  }
+ ]
+}
