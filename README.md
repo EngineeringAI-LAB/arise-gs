@@ -2,6 +2,11 @@
 
 Code and weights for **Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement**.
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.03233-b31b1b.svg)](https://arxiv.org/abs/2612.03233)
+[![Project page](https://img.shields.io/badge/Project-page-blue.svg)](https://engineeringai-lab.github.io/arise-gs/)
+
+**[Project page](https://engineeringai-lab.github.io/arise-gs/)** · **[arXiv](https://arxiv.org/abs/2612.03233)** · **[Paper (PDF)](https://arxiv.org/pdf/2612.03233)** · **[Citation](#citation)**
+
 ARISE-GS takes one static, closed-state 3D Gaussian Splatting (3DGS) object and returns a Parameterized 3DGS: every input
 Gaussian is assigned to a part, and every movable part gets a parent and a joint (type, axis, pivot, limits). The original
 Gaussians are kept unchanged.
@@ -138,6 +143,7 @@ and `tv_stand` are for non-commercial use only.
 @article{wu2026arisegs,
   title   = {Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement},
   author  = {Wu, Ruoyu and Wang, Beier and Wang, Zhongju and Wang, Junyan and Chen, Yawen and van den Hengel, Anton and Mo, Huadong and Sun, Zhenhong},
+  journal = {arXiv preprint arXiv:2612.03233},
   year    = {2026}
 }
 ```
